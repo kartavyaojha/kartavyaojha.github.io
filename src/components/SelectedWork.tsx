@@ -47,7 +47,7 @@ export function SelectedWork() {
   return (
     <section
       id="work"
-      className="mx-auto max-w-[1320px] px-5 py-[120px] sm:px-10 md:py-[152px]"
+      className="mx-auto max-w-[1320px] px-5 pb-[48px] pt-[120px] sm:px-10 md:pb-[64px] md:pt-[152px]"
     >
       {/* Part A — Interactive Spotlight Viewer */}
       <div>

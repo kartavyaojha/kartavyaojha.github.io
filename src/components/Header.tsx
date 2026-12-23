@@ -8,9 +8,10 @@ import { RollingText } from './RollingText';
 
 const NAV_ITEMS = [
   { index: '01', label: 'Work', href: '#work' },
-  { index: '02', label: 'About', href: '#about' },
-  { index: '03', label: 'Playground', href: '#playground' },
-  { index: '04', label: 'Contact', href: '#contact' },
+  { index: '02', label: 'Experience', href: '#experience' },
+  { index: '03', label: 'About', href: '#about' },
+  { index: '04', label: 'Playground', href: '#playground' },
+  { index: '05', label: 'Contact', href: '#contact' },
 ];
 
 export function Header() {

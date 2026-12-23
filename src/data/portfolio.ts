@@ -54,6 +54,19 @@ export interface CertificationItem {
   url: string;
 }
 
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  type: string;
+  period: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  skills: string[];
+  credential?: string;
+}
+
 export interface PortfolioData {
   resumeUrl: string;
   profile: {
@@ -77,6 +90,7 @@ export interface PortfolioData {
   heroTitles: RoleTitle[];
   categories: ProjectCategory[];
   projects: ProjectItem[];
+  experience: ExperienceItem[];
   playground: {
     title: string;
     roleBadge: string;
@@ -124,9 +138,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
   categories: [
     'All',
     'SOC & Detection',
-    'AppSec & Pentesting',
     'Security Research',
-    'Mentorship & Leadership',
   ],
   projects: [
     {
@@ -164,66 +176,38 @@ export const PORTFOLIO_DATA: PortfolioData = {
       ],
     },
     {
-      id: 'albus-security-tooling',
+      id: 'netrashield-soc',
       index: '02',
-      title: 'RCE Detector & Pentest Suite',
-      roleBadge: 'Cybersecurity Intern · Albus Security',
-      organization: 'Albus Security',
-      period: 'Feb 2024 – Sep 2024',
-      category: 'AppSec & Pentesting',
+      title: 'NetraShield SOC',
+      status: 'Released',
+      roleBadge: 'Creator & Security Engineer',
+      organization: 'Open Source',
+      period: '2025 – Present',
+      category: 'SOC & Detection',
       summary:
-        'Developed a Remote Code Execution detector and pentest automation scripts while remediating open-redirect and web logic flaws—awarded a Certificate of Excellence.',
+        'Offline-capable Blue Team threat triage, telemetry correlation, and governed incident response workbench with ECS normalization, Shannon entropy, Sigma YAML Studio, IsolationForest anomaly scoring, live Syslog 5140, and safe simulated SOAR containment.',
       problem:
-        'Manual verification of recurring web vulnerabilities and exploit primitives slows down assessments and leaves subtle logic flaws or open redirects unchecked.',
+        'Learners and small blue teams need an offline-capable workbench that unifies multi-format telemetry ingestion, detection engineering, anomaly scoring, and audited containment without expensive enterprise SIEM licensing.',
       solution:
-        'Built targeted Python tooling—including an RCE detector, brute-force and reverse-shell test harnesses, and an educational keylogger—alongside Burp Suite testing to diagnose and patch application flaws.',
+        'Built a FastAPI + SQLite + React/TypeScript platform with multi-format ECS normalization (Sysmon EVTX/JSON, RFC-5424 Syslog on port 5140, PCAP, CSV/JSONL), Shannon entropy obfuscation detection, hot-reload Sigma YAML Studio, IsolationForest risk scoring, and safe confirmation-gated SOAR playbooks.',
       outcomes: [
-        'Expanded penetration testing coverage through automated payload and detection scripts.',
-        'Diagnosed and remediated web vulnerabilities including open redirections and business-logic flaws.',
-        'Awarded Certificate of Excellence and Letter of Recommendation by Albus Security.',
+        'Normalizes multi-source telemetry into Elastic Common Schema (ECS) and scores risk 0–100 with Sigma + IsolationForest.',
+        'Includes live Syslog ingestion over WebSocket, process lineage graphs, and an immutable SQLite audit ledger.',
+        'Exports DDE-sanitized CSV, JSON, and ReportLab executive PDF incident reports with hardened security headers.',
       ],
-      stack: ['Python', 'Burp Suite', 'Linux', 'Web Security', 'Penetration Testing'],
+      stack: ['FastAPI', 'React', 'TypeScript', 'Sigma', 'IsolationForest', 'SQLite', 'Syslog'],
       previewVariant: 'appsec-suite',
       imageUrl: '',
       links: [
         {
-          label: 'GitHub Profile',
-          url: 'https://github.com/kartavyaojha',
-        },
-      ],
-    },
-    {
-      id: 'team-guardian-vaf',
-      index: '03',
-      title: 'Team Guardian Framework',
-      roleBadge: 'Project Mentor · ACS',
-      organization: 'Association for Cyber Security (ACS)',
-      period: 'Jul 2024 – Feb 2025',
-      category: 'Mentorship & Leadership',
-      summary:
-        'Mentored a 13-member security engineering team from planning through secure code reviews to ship a Vulnerability Assessment Framework—earning a Certificate of Appreciation.',
-      problem:
-        'Student-led security builds frequently stall without clear architecture boundaries, threat-aware coding standards, and coordinated milestone reviews.',
-      solution:
-        'Led technical planning, established secure coding review checkpoints, and guided 13 contributors in designing and shipping a cohesive Python-based Vulnerability Assessment Framework.',
-      outcomes: [
-        'Guided a 13-member team to successful end-to-end delivery of the framework.',
-        'Instituted peer and mentor secure-code reviews across modules.',
-        'Recognized with a Certificate of Appreciation for leadership and mentorship.',
-      ],
-      stack: ['Python', 'Security Frameworks', 'Secure Code Review', 'Mentorship', 'Project Management'],
-      previewVariant: 'vaf-guardian',
-      imageUrl: '',
-      links: [
-        {
-          label: 'LinkedIn Credentials',
-          url: 'https://linkedin.com/in/kartavya-ojha-564726314',
+          label: 'GitHub Repository',
+          url: 'https://github.com/kartavyaojha/netrashield-soc',
         },
       ],
     },
     {
       id: 'reducing-soc-burnout',
-      index: '04',
+      index: '03',
       title: 'Reducing SOC Analyst Burnout',
       roleBadge: 'Research Author · ICIECT',
       organization: 'Mandsaur University / ICIECT',
@@ -249,34 +233,69 @@ export const PORTFOLIO_DATA: PortfolioData = {
         },
       ],
     },
+  ],
+  experience: [
     {
-      id: 'acs-outreach-program',
-      index: '05',
-      title: 'ACS Workshops & Outreach',
-      roleBadge: 'Technical Projects & Outreach Lead · ACS',
-      organization: 'Association for Cyber Security (ACS)',
+      id: 'acs-outreach-lead',
+      role: 'Technical Projects & Outreach Lead',
+      organization: 'Association For Cyber Security (ACS)',
+      type: 'Part-time',
       period: 'Jul 2024 – Jul 2025',
-      category: 'Mentorship & Leadership',
+      location: 'Remote',
       summary:
-        'Spearheaded multi-university webinars, cybersecurity awareness campaigns, and structured training pipelines that strengthened community engagement across India.',
-      problem:
-        'Newcomers entering cybersecurity often lack structured onboarding paths and practical exposure beyond fragmented social posts.',
-      solution:
-        'Designed training and onboarding workflows, coordinated technical workshops with university participants, and directed educational content across ACS channels.',
-      outcomes: [
-        'Attracted participants from multiple universities to live technical workshops and webinars.',
-        'Streamlined member onboarding and upskilling programs across ACS.',
-        'Increased community engagement through sustained cybersecurity awareness campaigns.',
+        'Part of the core operations team at the Association for Cyber Security (ACS), contributing to both technical and organizational growth.',
+      highlights: [
+        'Managed and created cybersecurity-related content for ACS social media platforms.',
+        'Led awareness campaigns and community initiatives to engage students and professionals.',
+        'Coordinated with interns and project teams to ensure smooth execution of training and development programs.',
+        'Assisted in planning and conducting technical sessions, webinars, and team workshops.',
       ],
-      stack: ['Cybersecurity Awareness', 'Technical Workshops', 'Team Leadership', 'Onboarding', 'Content Strategy'],
-      previewVariant: 'acs-outreach',
-      imageUrl: '',
-      links: [
-        {
-          label: 'Connect on LinkedIn',
-          url: 'https://linkedin.com/in/kartavya-ojha-564726314',
-        },
+      skills: ['Cybersecurity', 'Team Leadership', 'Team Management', 'Communication', 'Social Media Management'],
+    },
+    {
+      id: 'acs-project-mentor',
+      role: 'Cybersecurity Project Mentor',
+      organization: 'Association For Cyber Security (ACS)',
+      type: 'Part-time',
+      period: 'Jul 2024 – Feb 2025',
+      location: 'Remote',
+      summary:
+        'Mentored Team Guardian under the Association for Cyber Security (ACS) in building a Vulnerability Assessment Framework. Provided guidance on project planning, secure development practices, and implementation of vulnerability scanning modules.',
+      highlights: [
+        'Guided Team Guardian through planning, architecture, and delivery of the Vulnerability Assessment Framework.',
+        'Reviewed secure development practices and vulnerability scanning module implementations.',
       ],
+      skills: ['Python', 'Vulnerability Assessment', 'Secure Development', 'Mentorship'],
+      credential: 'Certificate of Appreciation',
+    },
+    {
+      id: 'acs-intern',
+      role: 'Cyber security intern',
+      organization: 'Association For Cyber Security (ACS)',
+      type: 'Internship',
+      period: 'Jun 2024 – Jul 2024',
+      location: 'Remote',
+      summary: 'Completed cybersecurity internship with ACS and recognized as an Elite Member.',
+      highlights: [],
+      skills: ['Cybersecurity'],
+      credential: 'Elite Member',
+    },
+    {
+      id: 'albus-security-intern',
+      role: 'CyberSecurity Intern',
+      organization: 'Albus Security',
+      type: 'Internship',
+      period: 'Feb 2024 – Sep 2024',
+      location: 'Remote',
+      summary:
+        'Worked closely with a mentor to build and test cybersecurity tools and payloads across isolated test environments.',
+      highlights: [
+        'Developed a Remote Code Execution (RCE) detector as a web-based tool.',
+        'Built and tested brute-force scripts and reverse shell payloads.',
+        'Identified and exploited redirection vulnerabilities in test environments.',
+        'Fixed logic errors in custom exploit scripts.',
+      ],
+      skills: ['Python', 'Web Application Security', 'Networking', 'Network Administration', 'SIEM', 'Cybersecurity'],
     },
   ],
   playground: {
@@ -485,6 +504,10 @@ export function mergePortfolioData(raw: Partial<PortfolioData> | null | undefine
         ? raw.categories
         : PORTFOLIO_DATA.categories,
     projects,
+    experience:
+      Array.isArray(raw.experience) && raw.experience.length > 0
+        ? raw.experience
+        : PORTFOLIO_DATA.experience,
     playground: {
       ...PORTFOLIO_DATA.playground,
       ...(raw.playground ?? {}),

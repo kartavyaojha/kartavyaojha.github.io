@@ -27,12 +27,13 @@ import {
 } from '@/data/portfolio';
 import {
   AboutContactEditor,
+  ExperienceEditor,
   HeroTitlesEditor,
   ProjectsEditor,
   SkillsEditor,
 } from './AdminEditors';
 
-type AdminTab = 'hero' | 'projects' | 'skills' | 'about';
+type AdminTab = 'hero' | 'projects' | 'experience' | 'skills' | 'about';
 
 export function AdminDashboard() {
   const [user, setUser] = useState<FirebaseUser | null>(null);
@@ -241,6 +242,7 @@ export function AdminDashboard() {
   const tabs: { id: AdminTab; label: string }[] = [
     { id: 'hero', label: 'Hero & Rotating Titles' },
     { id: 'projects', label: 'Projects & Case Studies' },
+    { id: 'experience', label: 'Work & Experience' },
     { id: 'skills', label: 'Skills Marquee' },
     { id: 'about', label: 'About & Contact' },
   ];
@@ -381,6 +383,9 @@ export function AdminDashboard() {
               )}
               {activeTab === 'projects' && (
                 <ProjectsEditor data={data} onChange={setData} />
+              )}
+              {activeTab === 'experience' && (
+                <ExperienceEditor data={data} onChange={setData} />
               )}
               {activeTab === 'skills' && (
                 <SkillsEditor data={data} onChange={setData} />

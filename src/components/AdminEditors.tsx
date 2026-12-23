@@ -9,6 +9,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import {
+  ExperienceItem,
   PortfolioData,
   PreviewVariant,
   ProjectCategory,
@@ -953,6 +954,214 @@ export function AboutContactEditor({
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+export function ExperienceEditor({
+  data,
+  onChange,
+}: {
+  data: PortfolioData;
+  onChange: (next: PortfolioData) => void;
+}) {
+  const experience = data.experience ?? [];
+
+  const updateItem = (idx: number, patch: Partial<ExperienceItem>) => {
+    const next = [...experience];
+    next[idx] = { ...next[idx], ...patch };
+    onChange({ ...data, experience: next });
+  };
+
+  const addEntry = () => {
+    const newItem: ExperienceItem = {
+      id: `exp-${Date.now()}`,
+      role: 'New Role',
+      organization: 'Organization',
+      type: 'Internship',
+      period: '2026 – Present',
+      location: 'Remote',
+      summary: '',
+      highlights: [],
+      skills: [],
+    };
+    onChange({ ...data, experience: [newItem, ...experience] });
+  };
+
+  const removeEntry = (idx: number) => {
+    onChange({ ...data, experience: experience.filter((_, i) => i !== idx) });
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className={cardCls}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-medium text-[#F4EFE6]">Work &amp; Experience</h2>
+            <p className="mt-1 text-xs text-[#9E988E]">
+              Internships, mentorship, and roles displayed in the dedicated Experience section on your portfolio.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={addEntry}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8B98A]/40 bg-[#D8B98A]/10 px-3 py-1.5 font-mono text-xs text-[#D8B98A] hover:bg-[#D8B98A]/20"
+          >
+            <Plus size={14} />
+            <span>Add Role</span>
+          </button>
+        </div>
+      </div>
+
+      {experience.map((item, idx) => (
+        <div key={item.id || idx} className={cardCls}>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(244,239,230,0.08)] pb-4">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs text-[#D8B98A]">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="text-base font-medium text-[#F4EFE6]">{item.role || 'Untitled Role'}</h3>
+                <p className="font-mono text-[11px] text-[#9E988E]">{item.organization}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Move up"
+                disabled={idx === 0}
+                onClick={() =>
+                  onChange({ ...data, experience: moveItem(experience, idx, idx - 1) })
+                }
+                className="rounded-lg border border-[rgba(244,239,230,0.12)] p-1.5 text-[#9E988E] hover:text-[#F4EFE6] disabled:opacity-30"
+              >
+                <ArrowUp size={14} />
+              </button>
+              <button
+                type="button"
+                aria-label="Move down"
+                disabled={idx === experience.length - 1}
+                onClick={() =>
+                  onChange({ ...data, experience: moveItem(experience, idx, idx + 1) })
+                }
+                className="rounded-lg border border-[rgba(244,239,230,0.12)] p-1.5 text-[#9E988E] hover:text-[#F4EFE6] disabled:opacity-30"
+              >
+                <ArrowDown size={14} />
+              </button>
+              <button
+                type="button"
+                aria-label="Delete role"
+                onClick={() => removeEntry(idx)}
+                className="rounded-lg border border-red-400/25 p-1.5 text-red-300 hover:bg-red-500/10"
+              >
+                <Trash2 size={14} />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className={labelCls}>Role / Title</label>
+              <input
+                type="text"
+                value={item.role}
+                onChange={(e) => updateItem(idx, { role: e.target.value })}
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Company / Organization</label>
+              <input
+                type="text"
+                value={item.organization}
+                onChange={(e) => updateItem(idx, { organization: e.target.value })}
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Employment Type</label>
+              <input
+                type="text"
+                value={item.type}
+                placeholder="Internship / Part-time / Full-time"
+                onChange={(e) => updateItem(idx, { type: e.target.value })}
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Period</label>
+              <input
+                type="text"
+                value={item.period}
+                placeholder="Jul 2024 – Jul 2025"
+                onChange={(e) => updateItem(idx, { period: e.target.value })}
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Location</label>
+              <input
+                type="text"
+                value={item.location}
+                placeholder="Remote / Indore, India"
+                onChange={(e) => updateItem(idx, { location: e.target.value })}
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Credential / Badge (optional)</label>
+              <input
+                type="text"
+                value={item.credential ?? ''}
+                placeholder="Certificate of Appreciation"
+                onChange={(e) => updateItem(idx, { credential: e.target.value })}
+                className={inputCls}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className={labelCls}>Summary</label>
+              <textarea
+                rows={2}
+                value={item.summary}
+                onChange={(e) => updateItem(idx, { summary: e.target.value })}
+                className={inputCls}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className={labelCls}>Highlights (one per line)</label>
+              <textarea
+                rows={4}
+                value={(item.highlights ?? []).join('\n')}
+                onChange={(e) =>
+                  updateItem(idx, {
+                    highlights: e.target.value
+                      .split('\n')
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                  })
+                }
+                className={inputCls}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className={labelCls}>Skills (comma-separated)</label>
+              <input
+                type="text"
+                value={(item.skills ?? []).join(', ')}
+                onChange={(e) =>
+                  updateItem(idx, {
+                    skills: e.target.value
+                      .split(',')
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                  })
+                }
+                className={inputCls}
+              />
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
