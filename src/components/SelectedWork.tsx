@@ -40,6 +40,11 @@ export function SelectedWork() {
     return allProjects.filter((p) => p.category === selectedCategory);
   }, [allProjects, selectedCategory]);
 
+  const visibleCategories = useMemo(
+    () => categories.filter((cat) => cat === 'All' || (categoryCounts[cat] ?? 0) > 0),
+    [categories, categoryCounts]
+  );
+
   const padTwo = (n: number) => String(n).padStart(2, '0');
 
   if (!spotlightProject) return null;
@@ -150,7 +155,7 @@ export function SelectedWork() {
             aria-label="Filter projects by category"
             className="flex flex-wrap gap-2"
           >
-            {categories.map((cat) => {
+            {visibleCategories.map((cat) => {
               const active = selectedCategory === cat;
               return (
                 <button
@@ -210,6 +215,24 @@ export function SelectedWork() {
                 <div className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                   {project.roleBadge}
                 </div>
+
+                {project.stack && project.stack.length > 0 && (
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-muted)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.stack.length > 4 && (
+                      <span className="px-1 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-muted)] opacity-70">
+                        +{project.stack.length - 4}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               <p className="text-sm leading-relaxed text-[var(--ink-muted)] md:col-span-5 sm:text-base">

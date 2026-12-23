@@ -101,14 +101,28 @@ body {
   transform: translateY(-100%);
 }
 
-/* Floating Theme Pill Toggle (Bottom-right above SCROLL ↓) */
+/* Floating Theme Pill Toggle (Compact bottom-right corner) */
 .theme-switch-wrap {
   position: fixed;
-  right: clamp(20px, 4vw, 56px);
-  bottom: clamp(58px, 6.8vh, 84px);
+  right: 16px;
+  bottom: 16px;
   z-index: 60;
   display: flex;
   align-items: center;
+  opacity: 0.55;
+  transition: opacity 220ms ease;
+}
+
+@media (min-width: 640px) {
+  .theme-switch-wrap {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+.theme-switch-wrap:hover,
+.theme-switch-wrap:focus-within {
+  opacity: 1;
 }
 
 .theme-switch-label {
@@ -139,8 +153,8 @@ body {
 .theme-switch-track {
   position: relative;
   display: block;
-  width: 66px;
-  height: 36px;
+  width: 52px;
+  height: 28px;
   border-radius: 9999px;
   background: rgba(246, 243, 236, 0.85);
   backdrop-filter: blur(12px);
@@ -200,10 +214,10 @@ html.dark .theme-switch-track::after {
 
 .theme-switch-knob {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 28px;
-  height: 28px;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #4d4c49 0, #191917 48%, #0c0c0b 100%);
   transition: transform 600ms cubic-bezier(0.6, -0.35, 0.25, 1.35);
@@ -211,7 +225,7 @@ html.dark .theme-switch-track::after {
 }
 
 html.dark .theme-switch-knob {
-  transform: translateX(30px);
+  transform: translateX(24px);
   background:
     radial-gradient(circle at 28% 30%, #FFF8EA 0 1.1px, transparent 1.8px),
     radial-gradient(circle at 64% 22%, #FFFFFF 0 0.9px, transparent 1.5px),
