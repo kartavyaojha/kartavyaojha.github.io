@@ -46,6 +46,11 @@ export function SelectedWork() {
   );
 
   const padTwo = (n: number) => String(n).padStart(2, '0');
+  const formatProofLabel = (label: string) =>
+    label.replace(/\s+Repository$/i, '').trim();
+  const getPrimaryProofLink = (links?: { label: string; url: string }[]) =>
+    links?.find((link) => !/release/i.test(link.label) && !/\/releases\//i.test(link.url)) ??
+    links?.[0];
 
   if (!spotlightProject) return null;
 
@@ -85,7 +90,7 @@ export function SelectedWork() {
               {spotlightProject.summary}
             </p>
 
-            <div>
+            <div className="flex flex-wrap items-center gap-5">
               <button
                 type="button"
                 onClick={() => setDrawerProject(spotlightProject)}
@@ -93,6 +98,21 @@ export function SelectedWork() {
               >
                 <RollingText>View case study →</RollingText>
               </button>
+
+              {(() => {
+                const primaryLink = getPrimaryProofLink(spotlightProject.links);
+                if (!primaryLink) return null;
+                return (
+                  <a
+                    href={primaryLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rolling-trigger inline-flex items-center gap-1 border-b border-[var(--border)] pb-1 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                  >
+                    <RollingText>{formatProofLabel(primaryLink.label)} ↗</RollingText>
+                  </a>
+                );
+              })()}
             </div>
           </div>
 
@@ -218,7 +238,7 @@ export function SelectedWork() {
 
                 {project.stack && project.stack.length > 0 && (
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 4).map((tech) => (
+                    {project.stack.slice(0, 5).map((tech) => (
                       <span
                         key={tech}
                         className="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-muted)]"
@@ -226,9 +246,9 @@ export function SelectedWork() {
                         {tech}
                       </span>
                     ))}
-                    {project.stack.length > 4 && (
+                    {project.stack.length > 5 && (
                       <span className="px-1 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-muted)] opacity-70">
-                        +{project.stack.length - 4}
+                        +{project.stack.length - 5}
                       </span>
                     )}
                   </div>
@@ -239,7 +259,7 @@ export function SelectedWork() {
                 {project.summary}
               </p>
 
-              <div className="md:col-span-2 md:text-right">
+              <div className="flex flex-col items-start gap-2 md:col-span-2 md:items-end md:text-right">
                 <button
                   type="button"
                   onClick={() => setDrawerProject(project)}
@@ -247,6 +267,21 @@ export function SelectedWork() {
                 >
                   <RollingText>View case study →</RollingText>
                 </button>
+
+                {(() => {
+                  const primaryLink = getPrimaryProofLink(project.links);
+                  if (!primaryLink) return null;
+                  return (
+                    <a
+                      href={primaryLink.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rolling-trigger inline-flex items-center font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+                    >
+                      <RollingText>{formatProofLabel(primaryLink.label)} ↗</RollingText>
+                    </a>
+                  );
+                })()}
               </div>
             </article>
           ))}

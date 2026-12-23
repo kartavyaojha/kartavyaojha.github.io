@@ -151,7 +151,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       period: '2025 – Present',
       category: 'SOC & Detection',
       summary:
-        'Open-source, hands-on SOC Level 1 triage lab built with FastAPI, SQLAlchemy 2.0, Alembic, and React/TypeScript—featuring 34 spoiler-free alerts, multi-stage attack campaigns, a searchable SIEM Log Explorer, built-in decoders, and graded handoff notes.',
+        'Hands-on SOC L1 triage lab: 34 neutral alerts, 2 multi-stage campaigns, 120+ correlated SIEM logs, offline PowerShell/SMTP/IOC decoders, and a 0–100 graded escalation note rubric.',
       problem:
         'Aspiring SOC analysts often rely on theory or multiple-choice quizzes without practicing raw log hunting, decoding obfuscated artifacts, linking multi-stage attacks, or writing real L1-to-L2 escalation notes.',
       solution:
@@ -161,7 +161,16 @@ export const PORTFOLIO_DATA: PortfolioData = {
         'Provides a searchable SIEM Log Explorer (Windows Security, Sysmon, Firewall, Proxy, Email) and built-in offline Base64/SMTP/IOC decoders.',
         'Grades escalation notes 0–100 on 5W1H evidence criteria, tracks triage speed and accuracy, and supports custom 18-column AI-generated CSV packs.',
       ],
-      stack: ['FastAPI', 'React 19', 'TypeScript', 'SQLAlchemy', 'Alembic', 'SOC Operations', 'Incident Response'],
+      stack: [
+        'SIEM',
+        'Incident Response',
+        'IOC Triage',
+        'Log Analysis',
+        'MITRE ATT&CK',
+        'FastAPI',
+        'React 19',
+        'SQLAlchemy',
+      ],
       previewVariant: 'soc-simlab',
       imageUrl: '',
       links: [
@@ -185,7 +194,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       period: '2025 – Present',
       category: 'SOC & Detection',
       summary:
-        'Offline-capable Blue Team threat triage, telemetry correlation, and governed incident response workbench with ECS normalization, Shannon entropy, Sigma YAML Studio, IsolationForest anomaly scoring, live Syslog 5140, and safe simulated SOAR containment.',
+        'Offline Blue Team workbench: ECS telemetry normalization, hot-reload Sigma YAML Studio, IsolationForest anomaly scoring (0–100), live Syslog 5140, and audited SOAR playbooks.',
       problem:
         'Learners and small blue teams need an offline-capable workbench that unifies multi-format telemetry ingestion, detection engineering, anomaly scoring, and audited containment without expensive enterprise SIEM licensing.',
       solution:
@@ -195,7 +204,16 @@ export const PORTFOLIO_DATA: PortfolioData = {
         'Includes live Syslog ingestion over WebSocket, process lineage graphs, and an immutable SQLite audit ledger.',
         'Exports DDE-sanitized CSV, JSON, and ReportLab executive PDF incident reports with hardened security headers.',
       ],
-      stack: ['FastAPI', 'React', 'TypeScript', 'Sigma', 'IsolationForest', 'SQLite', 'Syslog'],
+      stack: [
+        'Sigma',
+        'ECS',
+        'Threat Triage',
+        'Syslog 5140',
+        'IsolationForest',
+        'SOAR',
+        'FastAPI',
+        'SQLite',
+      ],
       previewVariant: 'appsec-suite',
       imageUrl: '',
       links: [
@@ -433,11 +451,7 @@ export function sanitizeUrl(url: unknown, fallback = ''): string {
   }
   try {
     const parsed = new URL(trimmed);
-    if (
-      parsed.protocol === 'https:' ||
-      parsed.protocol === 'http:' ||
-      parsed.protocol === 'mailto:'
-    ) {
+    if (parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
       return trimmed;
     }
   } catch {

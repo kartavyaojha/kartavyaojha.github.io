@@ -24,6 +24,7 @@ service cloud.firestore {
           'heroTitles',
           'categories',
           'projects',
+          'experience',
           'playground',
           'skillsMarquee',
           'about'
