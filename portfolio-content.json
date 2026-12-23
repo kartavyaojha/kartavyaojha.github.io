@@ -93,11 +93,11 @@
   ],
   "projects": [
     {
-      "title": "SOC-L1 SimLab",
-      "description": "An open-source SOC Level 1 triage simulator built with Python and Streamlit. Features a war-room dashboard, severity color coding, contextual event details, and hands-on incident triage with escalation and documentation.",
-      "tags": ["Python", "Streamlit", "SOC", "Incident Response"],
+      "title": "SOC-L1 SimLab v3.0",
+      "description": "An open-source, hands-on SOC Level 1 triage lab built with FastAPI, SQLAlchemy 2.0, Alembic, and React + TypeScript. Includes 34 spoiler-free alerts, 2 multi-stage attack campaigns, a searchable SIEM Log Explorer (120+ logs), built-in PowerShell/SMTP/IOC decoders, and a 0–100 graded escalation note rubric.",
+      "tags": ["FastAPI", "React", "SQLAlchemy", "SOC", "Incident Response"],
       "github": "https://github.com/kartavyaojha/SOC-L1-SimLab",
-      "live": null
+      "live": "https://github.com/kartavyaojha/SOC-L1-SimLab/releases/tag/v3.0.0"
     },
     {
       "title": "Python Security Tools Suite",

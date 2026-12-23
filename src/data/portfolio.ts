@@ -132,30 +132,34 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       id: 'soc-l1-simlab',
       index: '01',
-      title: 'SOC-L1 SimLab',
-      status: 'In progress',
+      title: 'SOC-L1 SimLab v3.0',
+      status: 'Released v3.0',
       roleBadge: 'Creator & SOC Engineer',
       organization: 'Open Source',
       period: '2025 – Present',
       category: 'SOC & Detection',
       summary:
-        'Open-source SOC Level 1 triage simulator built with Python and Streamlit featuring a war-room dashboard, severity coding, and structured incident escalation.',
+        'Open-source, hands-on SOC Level 1 triage lab built with FastAPI, SQLAlchemy 2.0, Alembic, and React/TypeScript—featuring 34 spoiler-free alerts, multi-stage attack campaigns, a searchable SIEM Log Explorer, built-in decoders, and graded handoff notes.',
       problem:
-        'Aspiring SOC analysts often study theory without experiencing realistic alert queues, contextual log enrichment, or structured L1-to-L2 escalation decisions.',
+        'Aspiring SOC analysts often rely on theory or multiple-choice quizzes without practicing raw log hunting, decoding obfuscated artifacts, linking multi-stage attacks, or writing real L1-to-L2 escalation notes.',
       solution:
-        'Engineered a self-contained Streamlit war-room simulator that models realistic security events, pairs each alert with contextual telemetry, and guides analysts through severity triage and incident documentation.',
+        'Engineered a full-stack triage workbench (FastAPI + SQLAlchemy 2.0 + Alembic + React 19/TypeScript) backed by SQLite/PostgreSQL, 120+ correlated multi-sensor logs with background noise, offline PowerShell/SMTP/IOC decoders, and a 0–100 note-grading rubric.',
       outcomes: [
-        'Provides repeatable hands-on Level 1 triage drills with severity classification and event context.',
-        'Standardizes escalation notes and incident response documentation inside a single Python interface.',
-        'Open-sourced on GitHub for students and junior defenders practicing alert workflows.',
+        'Ships 34 neutral alerts including 2 linked multi-stage campaigns (with an authorized Nessus CHG-ticket false-positive trap).',
+        'Provides a searchable SIEM Log Explorer (Windows Security, Sysmon, Firewall, Proxy, Email) and built-in offline Base64/SMTP/IOC decoders.',
+        'Grades escalation notes 0–100 on 5W1H evidence criteria, tracks triage speed and accuracy, and supports custom 18-column AI-generated CSV packs.',
       ],
-      stack: ['Python', 'Streamlit', 'SOC Operations', 'Incident Response', 'Alert Triage'],
+      stack: ['FastAPI', 'React 19', 'TypeScript', 'SQLAlchemy', 'Alembic', 'SOC Operations', 'Incident Response'],
       previewVariant: 'soc-simlab',
       imageUrl: '',
       links: [
         {
           label: 'GitHub Repository',
           url: 'https://github.com/kartavyaojha/SOC-L1-SimLab',
+        },
+        {
+          label: 'Release v3.0.0',
+          url: 'https://github.com/kartavyaojha/SOC-L1-SimLab/releases/tag/v3.0.0',
         },
       ],
     },
